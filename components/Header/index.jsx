@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import Button from "./Button";
+import Nav from "./Nav";
 import styles from "./style.module.scss";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 
 const menu = {
   open: {
@@ -37,7 +38,9 @@ export default function Index() {
         variants={menu}
         animate={isActive ? "open" : "closed"}
         initial="closed"
-      ></motion.div>
+      >
+        <AnimatePresence mode="wait">{isActive && <Nav />}</AnimatePresence>
+      </motion.div>
       <Button
         isActive={isActive}
         toggleMenu={() => {
